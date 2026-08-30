@@ -47,7 +47,7 @@ FW 憲法と工学最低ライン。Agent 編集不可。
 Coverage（L2/L3→保証）と Discovery（specs 外の保証）の実現点検。既定範囲は単体＋内部結合。レイヤの合格条件は `quality/<layer>/catalog.md`（単体で読める文面）。Discovery→Specify 直書き候補は終わりの型（Source 非経由）。モード外。起動は `/assure`。Audit は specs↔実装。
 
 **実装前保証ゲート**:
-Implement で `product/` に書く前に、対象決め事の保証する挙動が `quality/` に載っていることを確認する。正本 `agents/policy/pre-implement-guarantee.md`。
+Implement で `product/` に書く前に、対象決め事の保証する挙動が `quality/` に載っていることを確認する。正本 `agents/policy/pre-implement-guarantee.md`。Hard/Soft と Assure 由来の機械検査は `agents/policy/guarantee-gates.md`。
 
 **テスト記述・タグ**:
 テスト名は一目で目的が分かる粒度（一般システム用語＋仕様のドメイン用語）。`spec:` / `quality:` タグ必須。正本 `agents/policy/test-description.md`。機械検査は `python -m tools.check`。

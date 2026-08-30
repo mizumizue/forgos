@@ -4,8 +4,9 @@ stage: requirements # requirements | basic-design | detailed-design
 aspect: functional # functional | nfr | both
 status: draft # draft | active | retired
 id: unit-example-slug # 必須。テストタグ quality:<id> の正
+gate: hard # hard（既定・テスト除外不可）| soft（理由付き除外可）
 # test_required: false
-# test_exempt_reason: （自動テストしない理由）
+# test_exempt_reason: （soft のみ。自動テストしない理由）
 related_pbi: []
 related_issues: []
 related_specs: [] # Coverage なら <decision-slug>#D<n>

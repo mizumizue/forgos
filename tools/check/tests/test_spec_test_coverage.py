@@ -50,6 +50,25 @@ class SpecTestCoverageTests(unittest.TestCase):
                 'it("タイトルが空のとき拒否 [spec:task-creation#D1] '
                 '[quality:unit-task-title-required]", () => {})\n',
             )
+            _write(
+                root / "quality" / "unit" / "requirements" / "title.md",
+                "---\nlayer: unit\nstatus: active\nid: unit-task-title-required\n"
+                "gate: hard\nrelated_specs: task-creation#D1\n---\n\n"
+                "# 空タイトル拒否\n",
+            )
+            _write(
+                root / "quality" / "unit" / "catalog.md",
+                "# unit\n\n## 索引\n\n- 空タイトル拒否\n\n---\n\n"
+                "## 空タイトル拒否（active）\n\n"
+                "- id: `unit-task-title-required`\n"
+                "- 文書: [requirements/title.md](./requirements/title.md)\n"
+                "- 保証する内容:\n"
+                "  - 空なら拒否\n",
+            )
+            _write(
+                root / "quality" / "integration" / "catalog.md",
+                "# integration\n\n## 索引\n\n（保証なし）\n",
+            )
             result = run_checks(root)
             self.assertTrue(result.ok, [f.message for f in result.failures])
 
@@ -61,6 +80,18 @@ class SpecTestCoverageTests(unittest.TestCase):
                 root / "quality" / "unit" / "requirements" / "x.md",
                 "---\nlayer: unit\nstage: requirements\naspect: functional\n"
                 "status: draft\nid: unit-x\nrelated_specs: []\n---\n\n# X\n",
+            )
+            _write(
+                root / "quality" / "unit" / "catalog.md",
+                "# unit\n\n## 索引\n\n- X\n\n---\n\n## X（draft）\n\n"
+                "- id: `unit-x`\n"
+                "- 文書: [requirements/x.md](./requirements/x.md)\n"
+                "- 保証する内容:\n"
+                "  - x\n",
+            )
+            _write(
+                root / "quality" / "integration" / "catalog.md",
+                "# integration\n\n## 索引\n\n（保証なし）\n",
             )
             result = run_checks(root)
             self.assertFalse(result.ok)

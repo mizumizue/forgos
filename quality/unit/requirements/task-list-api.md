@@ -3,6 +3,7 @@ layer: unit
 stage: requirements
 aspect: functional
 status: active
+gate: hard
 id: unit-task-list-api
 related_pbi: []
 related_issues: []

@@ -60,9 +60,9 @@ python -m tools.check
 |------|--------|
 | 決め事ファイル全体 | `spec_tests: exempt` + `spec_tests_reason: …` |
 | 条だけ | `spec_test: exempt — 理由` |
-| 品質保証 | `test_required: false` + `test_exempt_reason: …` |
+| 品質保証 | `test_required: false` + `test_exempt_reason: …`（**`gate: soft` のみ**。hard は不可） |
 
-理由なしの除外は失敗する。詳細: `tools/check/README.md`。
+理由なしの除外は失敗する。Hard/Soft・Coverage: `agents/policy/guarantee-gates.md`。詳細: `tools/check/README.md`。
 
 ## リファレンス
 

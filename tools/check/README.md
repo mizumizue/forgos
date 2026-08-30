@@ -26,11 +26,19 @@ python -m unittest discover -s tools/check/tests
 | `QUALITY_TEST_MISSING` | draft/active 保証の `id` に `quality:` タグ付きテストが無い |
 | `QUALITY_TEST_EXEMPT_NO_REASON` | `test_required: false` なのに理由が空 |
 | `QUALITY_ID_MISSING` | draft/active 保証に `id` が無い |
+| `QUALITY_HARD_EXEMPT` | `gate: hard`（既定）なのに `test_required: false` |
+| `QUALITY_GATE_INVALID` | `gate` が hard/soft 以外 |
+| `QUALITY_RELATED_SPEC_BAD` | `related_specs` の `slug#Dn` が実在しない |
+| `SPEC_QUALITY_COVER_MISSING` | 決め事 `Dn` がどの保証の `related_specs` にも無い（Assure Coverage） |
+| `QUALITY_CATALOG_*` | unit/integration の catalog↔ファイル・id・保証内容・H1（Assure Catalog） |
+
+Hard/Soft・Coverage の正本: `agents/policy/guarantee-gates.md`。
 
 ## 仕様↔テスト リンター
 
 - テスト探索: `product/` と `examples/`（Bootstrap 前のデモ）
 - **draft も含む**。除外は理由必須（`agents/policy/test-description.md`）
+- `--skip-spec-tests` はタグ欠落と `SPEC_QUALITY_COVER_MISSING` をスキップ（catalog / Hard は常時）
 
 **決め事の除外例:**
 

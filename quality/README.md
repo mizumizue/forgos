@@ -128,14 +128,15 @@ related_specs: []
 | `stage` | `requirements` / `basic-design` / `detailed-design` |
 | `aspect` | `functional` / `nfr` / `both` |
 | `status` | `draft` / `active` / `retired` |
-| `test_required` | `false` でテスト必須から除外（任意） |
+| `gate` | `hard`（既定）/ `soft`。hard はテスト除外不可（`agents/policy/guarantee-gates.md`） |
+| `test_required` | `false` でテスト必須から除外（**`gate: soft` のみ**） |
 | `test_exempt_reason` | 除外理由（`test_required: false` 時は必須） |
 
 `layer: integration` = 内部結合。`layer: system` = 任意記録（FW 保証外）。
 
 **`status`:** 書く段階は `draft`。実装・検証手段が揃い継続して見るなら `active`。不要なら `retired`。`draft` / `active` はどちらも `tools.check` の保証→テスト検査対象。
 
-**ゲート:** 実装前に保証を書く（`agents/policy/pre-implement-guarantee.md`）。テスト説明と ID タグは `agents/policy/test-description.md`。
+**ゲート:** 実装前に保証を書く（`agents/policy/pre-implement-guarantee.md`）。Hard/Soft・Assure 由来の機械検査は `agents/policy/guarantee-gates.md`。テスト説明と ID タグは `agents/policy/test-description.md`。
 
 ## テンプレ
 
@@ -149,7 +150,7 @@ related_specs: []
 2. **Discovery を含む実現** — Catalog / 台帳 / Evidence / Run / Orphan（`related_specs` 空の保証も Evidence/Run の対象）
 3. **Promote** — Discovery → Specify の候補
 
-機械ゲート: `python -m tools.check` が仕様・保証のテスト対応（`spec:` / `quality:` タグ）を検査する。一時スキップは `--skip-spec-tests`。
+機械ゲート: `python -m tools.check` が仕様・保証のテスト対応（`spec:` / `quality:` タグ）、catalog 突合、Hard 除外禁止、`related_specs` 解決、決め事→保証 Coverage を検査する。一時スキップは `--skip-spec-tests`（タグ／Coverage 系）。
 
 Audit（`/audit`）は specs↔実装。範囲に製品仕様または active があれば `/assure` へ誘導する。
 
