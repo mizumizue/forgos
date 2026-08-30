@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createApp } from "./app.js";
 import { InMemoryTaskRepository } from "./taskRepository.js";
 
-describe("POST /tasks", () => {
-  it("returns 400 when title is missing", async () => {
+describe("タスク作成 API", () => {
+  it("タイトルが空のとき作成要求は拒否される [spec:task-creation#D3] [quality:unit-task-create-api]", async () => {
     const app = createApp({ tasks: new InMemoryTaskRepository() });
     const res = await app.request("/tasks", {
       method: "POST",
@@ -13,7 +13,7 @@ describe("POST /tasks", () => {
     expect(res.status).toBe(400);
   });
 
-  it("returns 201 and the created task", async () => {
+  it("有効なタイトルでタスク作成は成功する [spec:task-creation#D3] [quality:unit-task-create-api]", async () => {
     const app = createApp({ tasks: new InMemoryTaskRepository() });
     const res = await app.request("/tasks", {
       method: "POST",
@@ -27,8 +27,8 @@ describe("POST /tasks", () => {
   });
 });
 
-describe("GET /tasks", () => {
-  it("returns created tasks", async () => {
+describe("タスク一覧 API", () => {
+  it("作成済みタスクの一覧を取得できる [spec:task-creation#D4] [quality:unit-task-list-api]", async () => {
     const app = createApp({ tasks: new InMemoryTaskRepository() });
     await app.request("/tasks", {
       method: "POST",

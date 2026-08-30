@@ -1,7 +1,7 @@
 ---
 layer: L1
 maturity: confirmed
-version: 0.9.0
+version: 0.10.0
 editable_by_agent: false
 ---
 
@@ -26,7 +26,7 @@ editable_by_agent: false
 
 ## E4. Implement 完了とテスト
 
-Implement セッション完了には、関連する単体テストが緑であることが必須である。
+Implement セッション完了には、関連する単体テストが緑であることが必須である。実装コードの前に実装前保証ゲート（`agents/policy/pre-implement-guarantee.md`）を通す。
 
 ## E5. L1 不可侵
 
@@ -59,3 +59,13 @@ Agent は L1 を直接編集しない。変更案は Steward で提示し、人�
 ## E12. 実装構造の衛生
 
 変更範囲について、公開入り口の過多・責務の重複・曖昧な分岐を放置しない。振る舞いを変えずに整理できるなら Implement 完了または Audit で指摘する。How（内部構造）の正本は実装であり、決め事に構造の詳細を書き足して代替しない。
+
+## E13. テストの記述
+
+テスト名（および同等の見出し）は、人間が一目で目的を分かる粒度とする。語彙は一般的なシステム用語と、仕様（L2/L3）に記載されたドメイン用語に限る。実装の How・内部シンボル名・検証手段を名前の主語にしない。正本: `agents/policy/test-description.md`。
+
+## E14. テストへの ID タグ付け
+
+各テストに、根拠となる仕様 ID と品質保証 ID をタグ付けする。Coverage は `spec:<decision-slug>#D<n>` と `quality:<id>` の両方。Discovery は `quality:<id>` のみ。決め事の条は `D1`…、保証文書は front matter の `id` を正とする。正本: `agents/policy/test-description.md`。
+
+機械ゲート: `python -m tools.check` が draft/stable/confirmed 決め事の各 `D<n>` と draft/active 保証の各 `id` に対し、`product/` または `examples/` 上の対応タグ有無を検査する。テスト不能な条・保証は除外と理由を明示できる（`tools/check/README.md`）。

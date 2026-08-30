@@ -1,0 +1,12 @@
+---
+description: Hard/Soft 保証区分と Assure 由来の機械ゲート（軽量）
+alwaysApply: true
+---
+
+# 保証ゲート区分（Cursor adapter）
+
+**正本:** `agents/policy/guarantee-gates.md`
+
+- `gate: hard`（省略時も hard）はテスト除外不可
+- `gate: soft` のみ `test_required: false` + 理由可
+- catalog 突合・決め事→`related_specs` Coverage は `python -m tools.check`

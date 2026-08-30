@@ -3,16 +3,24 @@ layer: L2 # or L3
 # domain: example   # L3 のとき
 kind: glossary # or actors | decisions | usecases
 maturity: draft # draft | stable | confirmed
+# spec_tests: exempt              # 決め事でテストゲート対象外にするとき
+# spec_tests_reason: （必須）
 ---
 
 # タイトル
 
 ## 本文
 
+決め事（`kind: decisions`）の条は **`D1`, `D2`, …** と番号付けする（テストタグ `spec:<slug>#D<n>` の正）。
+
 （用語定義 / アクター責務 / 決め事の条文）
 
 **決め事に書いてよい:** ドメイン規則、受入／拒否境界、公開インターフェース上の契約、短い Why。
 **書かない:** モジュール分割・配置、アルゴリズム、作業手順、コードを読めば分かる詳細（憲法 §2.8）。
+
+### D1. （条の見出し。決め事のとき）
+
+（条文。テスト不能なら `spec_test: exempt — 理由`）
 
 ユースケース（`kind: usecases`）を書くときは本ファイルではなく **同フォルダの `usecase.md`** を使う。`actors`（1つ以上）が必須。
 

@@ -1,7 +1,7 @@
 ---
 layer: L1
 maturity: confirmed
-version: 0.9.0
+version: 0.10.0
 editable_by_agent: false
 ---
 

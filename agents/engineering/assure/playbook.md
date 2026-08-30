@@ -7,15 +7,15 @@
 ## ステップ
 
 1. **範囲を固定する。** 必須コンテキストは対象 PBI（あれば）・`quality` パス・レイヤ・対象仕様パス。無関係な source／全 PBI は読まない。**既定レイヤは `unit` + `integration`（内部結合）。** `system` または「全部」は利用者が明示したときだけ含める。完了条件: 範囲が一文で書ける（既定か明示かが分かる）。
-2. **Catalog を読む。** 範囲レイヤの `quality/<layer>/catalog.md` を開き、次を確認する。完了条件: 各観点の指摘がある（欠如も明示）。形式の正本は `quality/README.md`。
+2. **Catalog を読む。** 範囲レイヤの `quality/<layer>/catalog.md` を開き、次を確認する。完了条件: 各観点の指摘がある（欠如も明示）。形式の正本は `quality/README.md`。**機械:** `python -m tools.check` が unit/integration の catalog↔ファイル・id・保証する内容・H1 を検査する（`QUALITY_CATALOG_*`）。
    - (a) 文書ファイルと突合（catalog に無いファイル／ファイルに無いエントリ）
    - (b) 先頭に **索引**（日本語タイトル一覧）があり、タイトルだけで何が保証されているか分かる
    - (c) 各節の見出しが索引と同じ日本語タイトル＋status で、slug 見出しになっていない
-   - (d) 各エントリに **保証する内容**（合格条件本文）があり、catalog 単体で読める（要約のみは指摘）
-   - (e) 個別文書の H1 が catalog タイトルと一致している
-3. **台帳を作る。** `status` ごとに件数を数え、`active` のうち `related_specs` が空のものを **Discovery** 件数として分ける。完了条件: 台帳がある。`active` が 0 でも Coverage は続行する。
-4. **Coverage を洗う。** 範囲の製品仕様（`specs/` の L2/L3。**source・L1・`_template`・glossary 全文は対象外**）について、決め事の各 Dn と usecase が、いずれかの `active` 保証の `related_specs`（または catalog 行）でカバーされているか確認する。欠落をリストする。完了条件: Coverage リスト（空でも明示）。Discovery（`related_specs` 空）は Coverage リストの対象外で、Evidence / Run のみ洗う。hub 対応表は補助。正は `quality` 側の紐づけ。
-5. **Evidence（証拠）を洗う。** 各 `active`（Coverage 由来も Discovery も）について、合格条件に対応する証拠があるか確認する。欠落をリストする。完了条件: Evidence リスト（空でも明示）。`active` 0 なら「対象なし」。
+   - (d) 各エントリに **id** と **保証する内容**（合格条件本文）があり、catalog 単体で読める（要約のみ・id 欠落は指摘）
+   - (e) 個別文書の H1 が catalog タイトルと一致し、front matter の `id` が catalog と一致している
+3. **台帳を作る。** `status` ごとに件数を数え、`active` のうち `related_specs` が空のものを **Discovery** 件数として分ける。完了条件: 台帳がある。`active` が 0 でも Coverage は続行する。Hard/Soft（`gate`）の件数も見てよい（正本: `agents/policy/guarantee-gates.md`）。
+4. **Coverage を洗う。** 範囲の製品仕様（`specs/` の L2/L3。**source・L1・`_template`・glossary 全文は対象外**）について、決め事の各 Dn と usecase が、いずれかの `active` 保証の `related_specs`（または catalog 行）でカバーされているか確認する。欠落をリストする。完了条件: Coverage リスト（空でも明示）。Discovery（`related_specs` 空）は Coverage リストの対象外で、Evidence / Run のみ洗う。hub 対応表は補助。正は `quality` 側の紐づけ。**機械:** `SPEC_QUALITY_COVER_MISSING` / `QUALITY_RELATED_SPEC_BAD`（draft/active の `related_specs` も対象）。
+5. **Evidence（証拠）を洗う。** 各 `active`（Coverage 由来も Discovery も）について、合格条件に対応する証拠があるか確認する。自動化テストがある場合、(a) テスト名が一目で目的を伝え一般システム用語＋仕様のドメイン用語か（E13）、(b) `spec:` / `quality:` タグが揃っているか（E14）を洗う。欠落をリストする。完了条件: Evidence リスト（空でも明示）。`active` 0 なら「対象なし」。
 6. **Run（実行確認）をする。** `layer: unit` かつ証拠が自動化テストなら実行して緑を確認する。`layer: integration`（内部結合）は実施記録があるか、または「未実施」を明示する（強制 E2E は求めない）。範囲に `system` を含む場合のみ同様に実施記録／未実施を明示する。完了条件: Run 節がある。
 7. **Orphan（孤児）を洗う。** 範囲のテスト／手順がどの `active` にも紐づかないもの、`retired` なのに参照され続けるもの、catalog とファイルの不一致を指摘する。完了条件: Orphan リスト（空でも明示）。
 8. **Specify 候補を付ける（終わりの型）。** Discovery のうち製品決め事（What）に格上げすべきものを「Specify へ」候補にする（Source 非経由）。How・内部構造は候補にしない。完了条件: Specify 候補節がある（空可。空なら「対象なし」と明示）。見出しは後方互換のため「Promote 候補」でも可。

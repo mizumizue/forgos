@@ -31,8 +31,17 @@ def main(argv: list[str] | None = None) -> int:
             "(repeatable)"
         ),
     )
+    parser.add_argument(
+        "--skip-spec-tests",
+        action="store_true",
+        help="skip spec/quality ↔ test tag coverage gates",
+    )
     args = parser.parse_args(argv)
-    result = run_checks(args.root, promoted_slugs=args.promoted)
+    result = run_checks(
+        args.root,
+        promoted_slugs=args.promoted,
+        skip_spec_tests=args.skip_spec_tests,
+    )
     for failure in result.failures:
         print(failure.message, file=sys.stderr)
     if result.ok:

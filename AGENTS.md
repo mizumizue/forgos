@@ -68,7 +68,7 @@ hub の説明: `pbl/README.md`
 - 定常の第一ページは **対象決め事＋PBI 対応表**（無ければ決め事＋欠落明示）
 - **issue は原則 PBI から切る**（Issue 先行可。後から PBI に対応だけ載せる）
 - 秘密情報をログ・コミット・仕様に出さない
-- Implement 完了に単体テスト緑が必須
+- Implement 完了に単体テスト緑が必須。実装前に保証を `quality/` へ（`agents/policy/pre-implement-guarantee.md`）。テストは一目で分かる説明＋`spec:`/`quality:` タグ（`agents/policy/test-description.md`）
 - **`docs/` にガイドを増やさない** — 領域 README、または `agents/`（手順正本）／ツール adapter（framework ルール 9 / L1 憲法 §10）
 
 ## ディレクトリ
@@ -76,7 +76,7 @@ hub の説明: `pbl/README.md`
 | パス | 役割 |
 |------|------|
 | `specs/` | 仕様（L1/L2/L3）と `source/`（仮の機能 PRD＝Source。Promote 後削除） |
-| `quality/` | 実装後に保証する挙動・品質（単体／内部結合が FW 保証。システムは任意。機能・非機能） |
+| `quality/` | 保証する挙動・品質（**実装前に書く**。単体／内部結合が FW 保証。システムは任意。機能・非機能。`tools.check` がテスト対応を検査） |
 | `issues/` | 実装イシュー（`backlog` / `active` / `pending_sync` / `completed`） |
 | `adr/` | 任意の経緯（必須ではない。重要なら推奨→ユーザー確認） |
 | `pbl/` | PBI / Epic（**hub**: `specs/` ↔ `product/`。マップ正本は対応表） |
