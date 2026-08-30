@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createTask } from "./createTask.js";
 
-describe("createTask", () => {
-  it("rejects an empty title", () => {
+describe("タスク作成", () => {
+  it("タイトルが空のときタスク作成は拒否される [spec:task-creation#D1] [quality:unit-task-title-required]", () => {
     const result = createTask({ title: "   " });
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -10,7 +10,7 @@ describe("createTask", () => {
     }
   });
 
-  it("rejects a title longer than 100 characters", () => {
+  it("タイトルが100文字を超えるときタスク作成は拒否される [spec:task-creation#D2] [quality:unit-task-title-length]", () => {
     const result = createTask({ title: "a".repeat(101) });
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -18,7 +18,7 @@ describe("createTask", () => {
     }
   });
 
-  it("creates a task with trimmed title", () => {
+  it("前後空白を除いたタイトルでタスクを作成できる [spec:task-creation#D1] [quality:unit-task-title-required]", () => {
     const result = createTask({ title: "  Buy milk  " });
     expect(result.ok).toBe(true);
     if (result.ok) {

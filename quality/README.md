@@ -1,8 +1,8 @@
 # 品質・挙動保証（quality）
 
-実装・検証の過程で判明した、**挙動・品質として保証するもの**の置き場。機能・非機能の両方を含む。製品の決め事（何を作るか）は [`specs/`](../specs/) に置き、ここには置かない。
+**実装前に書く**、保証したい挙動・品質の置き場。機能・非機能の両方を含む。製品の決め事（何を作るか）は [`specs/`](../specs/) に置き、ここには置かない。実装・検証で更新してよい。
 
-詳細は本 README。実現点検: [`/assure`](../agents/engineering/assure/playbook.md)。
+詳細は本 README。実現点検: [`/assure`](../agents/engineering/assure/playbook.md)。ゲート: [`pre-implement-guarantee`](../agents/policy/pre-implement-guarantee.md) / [`test-description`](../agents/policy/test-description.md)。
 
 ## FW 保証範囲
 
@@ -25,7 +25,7 @@
 | | `specs/` | `quality/` |
 |--|----------|------------|
 | 役割 | 製品の決め事・導線 | 検証・品質の合格条件 |
-| 向き | 仕様 → 実装 | 実装・検証から得た保証の記録 |
+| 向き | 仕様 → 実装 | **実装前に書く**保証（実装・検証で更新可） |
 | ソース参照 | L2/L3 は不可 | テスト／fixture／PBI／issue へのリンク可。実装ソースは hub（PBI/issue）経由を推奨 |
 
 製品規範に格上げすべき発見は Specify／決め事へ移す。`quality/` に製品決め事を溜め込まない。
@@ -107,6 +107,7 @@ quality/<layer>/<stage>/<slug>.md
 
 ```yaml
 ---
+id: Q-EXAMPLE-001
 layer: unit | integration | system
 stage: requirements | basic-design | detailed-design
 aspect: functional | nfr | both
@@ -114,10 +115,27 @@ status: draft | active | retired
 related_pbi: []
 related_issues: []
 related_specs: []
+# テスト必須から除外するときのみ:
+# test_required: false
+# test_exempt_reason: "手動確認のみ（理由）"
 ---
 ```
 
+| キー | 意味 |
+|------|------|
+| `id` | 一意 ID（例: `Q-AUTH-001`）。**必須**（`tools.check`） |
+| `layer` | `unit` / `integration` / `system` |
+| `stage` | `requirements` / `basic-design` / `detailed-design` |
+| `aspect` | `functional` / `nfr` / `both` |
+| `status` | `draft` / `active` / `retired` |
+| `test_required` | `false` でテスト必須から除外（任意） |
+| `test_exempt_reason` | 除外理由（`test_required: false` 時は必須） |
+
 `layer: integration` = 内部結合。`layer: system` = 任意記録（FW 保証外）。
+
+**`status`:** 書く段階は `draft`。実装・検証手段が揃い継続して見るなら `active`。不要なら `retired`。`draft` / `active` はどちらも `tools.check` の保証→テスト検査対象。
+
+**ゲート:** 実装前に保証を書く（`agents/policy/pre-implement-guarantee.md`）。テスト説明と ID タグは `agents/policy/test-description.md`。
 
 ## テンプレ
 
@@ -131,11 +149,15 @@ related_specs: []
 2. **Discovery を含む実現** — Catalog / 台帳 / Evidence / Run / Orphan（`related_specs` 空の保証も Evidence/Run の対象）
 3. **Promote** — Discovery → Specify の候補
 
+機械ゲート: `python -m tools.check` が仕様・保証のテスト対応（`spec:` / `quality:` タグ）を検査する。一時スキップは `--skip-spec-tests`。
+
 Audit（`/audit`）は specs↔実装。範囲に製品仕様または active があれば `/assure` へ誘導する。
 
 ## 工程との関係
 
 要件 → 基本設計 → 詳細設計 → 開発 → 単体 → **（高速ループここまで）** → 内部結合 → （任意）システム → UAT → リリース。
+
+**実装前:** 対象決め事の保証する挙動を `quality/` に載せてから `product/` に書く（`agents/policy/pre-implement-guarantee.md`）。
 
 | 工程 | 保証の置き場 | FW |
 |------|-------------|-----|

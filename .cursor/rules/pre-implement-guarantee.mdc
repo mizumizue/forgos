@@ -1,0 +1,22 @@
+---
+description: 実装前に quality 保証ゲートを通す
+globs:
+  - product/**
+  - quality/**
+  - examples/**
+alwaysApply: false
+---
+
+# 実装前保証ゲート（Cursor adapter）
+
+**正本:** `agents/policy/pre-implement-guarantee.md`。
+
+`product/` に実装を書く前に:
+
+1. 対象決め事を列挙する
+2. 保証する挙動を摘む（`spec:` / `quality:` タグ案付き）
+3. `quality/unit` または `quality/integration` に draft|active があるか突合する
+4. 欠けは draft 追加（catalog 同期）またはユーザー明示の見送り
+5. ゲート結果を書いてから TDD に入る
+
+ゲート通過前に実装コードを書かない。

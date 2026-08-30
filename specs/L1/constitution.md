@@ -1,7 +1,7 @@
 ---
 layer: L1
 maturity: confirmed
-version: 0.9.0
+version: 0.10.0
 editable_by_agent: false
 ---
 
@@ -77,7 +77,9 @@ Spike / Specify / Implement / Audit / Steward。**入口（Mode）とフロー�
 3. インフラ変更がある場合は、クラシック TDD ではなく先出し検証（policy / plan / 契約テスト等）を用いる。インフラ自体は必須ではない。
 4. L2/L3（draft 含む）に紐づけて `product/` に書いてよい。`done` 相当の完了宣言は stable 以上（§4）。
 5. 変更範囲で入り口の過多・責務重複・曖昧な分岐があれば、振る舞いを変えずに整理する（工学ライン E12）。完了時に未整理を残すなら明示する。
-6. ユーザーが明示したときのみ、同一セッションで Specify により L2/L3 を更新してよい（§2.4）。Agent から勝手に決め事を書き換えない。
+6. **実装コードの前に**、対象決め事の保証する挙動が `quality/` に載っていることを確認する（実装前保証ゲート。手順は `agents/policy/pre-implement-guarantee.md`）。
+7. テスト名は一目で目的が分かる粒度とし、一般的なシステム用語と仕様のドメイン用語で書く（E13）。仕様 ID・品質保証 ID をタグ付けする（E14）。
+8. ユーザーが明示したときのみ、同一セッションで Specify により L2/L3 を更新してよい（§2.4）。Agent から勝手に決め事を書き換えない。
 
 ## 8. 人間レビュー
 
@@ -93,4 +95,6 @@ Spike / Specify / Implement / Audit / Steward。**入口（Mode）とフロー�
 
 1. **FW が保証・既定点検する範囲は単体と内部結合まで**（置き場は `quality/README.md`。内部結合のパスは `quality/integration/`）。
 2. システム／UAT／リリースは高速ループの外であり **任意の記録**（`quality/system/` または hub 追記）。FW 保証外。強く誘導しない。
-3. hub への追記は `pbl/README.md`。ガイド用の `docs/` 文書は増やさない。エージェント向け手順の正本は `agents/`。ツール固有の入口は adapter に置く。
+3. **実装前**に保証する挙動を `quality/` へ載せる（ゲート）。**実装後・Audit 時**に `/assure` で Coverage／Discovery／Evidence／Run を洗う。
+4. draft/stable/confirmed 決め事の `#Dn` と draft/active 保証の `id` に対応するテストタグは `python -m tools.check` で機械検査する。テスト不能な条・保証は除外と理由を明示できる。
+5. hub への追記は `pbl/README.md`。ガイド用の `docs/` 文書は増やさない。エージェント向け手順の正本は `agents/`。ツール固有の入口は adapter に置く。

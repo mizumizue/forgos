@@ -1,0 +1,18 @@
+---
+description: テスト名は目的が一目で分かる語彙＋spec/quality タグ
+globs:
+  - product/**
+  - quality/**
+  - examples/**
+alwaysApply: false
+---
+
+# テスト記述・タグ（Cursor adapter）
+
+**正本:** `agents/policy/test-description.md`。
+
+- 人間が一目で目的を分かる粒度（1 テスト = 1 目的）
+- 一般的なシステム用語 ＋ 仕様（L2/L3）のドメイン用語
+- クラス／メソッド名や検証手段を名前の主語にしない
+- **タグ必須:** Coverage は `[spec:<slug>#D<n>]` と `[quality:<id>]`。Discovery は `[quality:<id>]` のみ
+- catalog の日本語タイトル・`id` も同じ規則

@@ -41,10 +41,16 @@ Promote 前の仮の機能 PRD。`specs/source/<feature-slug>/spec.md`。書く�
 FW 憲法と工学最低ライン。Agent 編集不可。
 
 **quality**:
-実装後に保証する挙動・品質（機能・非機能）。`quality/`（単体／内部結合が FW 保証。システムは任意・保証外。段階は要件／基本設計／詳細設計）。製品決め事は `specs/`。
+保証する挙動・品質（機能・非機能）。**実装前に書く**（ゲートあり）。`quality/`（単体／内部結合が FW 保証。システムは任意・保証外。段階は要件／基本設計／詳細設計）。製品決め事は `specs/`。
 
 **Assure**:
 Coverage（L2/L3→保証）と Discovery（specs 外の保証）の実現点検。既定範囲は単体＋内部結合。レイヤの合格条件は `quality/<layer>/catalog.md`（単体で読める文面）。Discovery→Specify 直書き候補は終わりの型（Source 非経由）。モード外。起動は `/assure`。Audit は specs↔実装。
+
+**実装前保証ゲート**:
+Implement で `product/` に書く前に、対象決め事の保証する挙動が `quality/` に載っていることを確認する。正本 `agents/policy/pre-implement-guarantee.md`。
+
+**テスト記述・タグ**:
+テスト名は一目で目的が分かる粒度（一般システム用語＋仕様のドメイン用語）。`spec:` / `quality:` タグ必須。正本 `agents/policy/test-description.md`。機械検査は `python -m tools.check`。
 
 **ask-me**:
 モード・パイプライン・モード外スキルのルーター。起動は `/ask-me`。案内のみで代理実行しない。
@@ -58,7 +64,7 @@ default example を `product/` に展開し、プロダクト用リポに仕立�
 - 定常のアウトプット: **仕様 → 実装**。L2/L3 はソースも Source も参照しない（L1 憲法 §2.4–2.5 / `specs/README.md`）
 - 定常の運転第一ページ: 対象決め事＋PBI 対応表（無ければ決め事＋欠落明示）。`quality/` は第一ページにしない（憲法 §2.3）
 - 置き場: source↔sandbox、L2/L3↔product/
-- 検証・品質の保証は `quality/`（`specs` と分離）。`/assure` は Coverage（specs↔保証）と実現を洗う。Discovery の製品 What 格上げは Specify 直書き（終わりの型）。初回 Source→L2/L3 のみ Promote（直後に Source 削除）。Implement 中の仕様更新はユーザー明示の Specify（Implement↔Specify）
+- 検証・品質の保証は `quality/`（`specs` と分離）。`/assure` は Coverage（specs↔保証）と実現を洗う。**実装前保証ゲート**で挙動を `quality/` に載せてから Implement。テストは E13/E14（命名・`spec:`/`quality:` タグ）。Discovery の製品 What 格上げは Specify 直書き（終わりの型）。初回 Source→L2/L3 のみ Promote（直後に Source 削除）。Implement 中の仕様更新はユーザー明示の Specify（Implement↔Specify）
 - 起動先に迷ったら `/ask-me`（第一問は Spike or Specify）
 - PBI は hub（`specs/` ↔ `product/`）。定義は `pbl/README.md`。マップの正は規範 ID 対応表。`done` と `specified` を区別する。関連コード/PR は PBI・issue 側
 - issue は原則 PBI から切る。Issue 先行後は仕様化して PBI に対応だけ載せる

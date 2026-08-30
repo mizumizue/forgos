@@ -10,9 +10,9 @@
 - **パイプライン** — source(+sandbox) → L2/L3 → pbl → issues → product → 点検（map と cut は同一セッション可）。product と L2/L3 の円は Implement ↔ Specify（ユーザー明示）。Source を書く起動は `/spec-source`
 - **置き場** — source↔sandbox、L2/L3↔product/。成熟度（draft / stable / confirmed）は凍結／完了ゲート（`done` は stable 以上）
 - **決め事（What）が正本** — Promote 後は **決め事 > コード**。How は `product/`。PBI はハブにとどめる
-- **Implement は TDD** — 単体が緑になるまで完了としない
+- **Implement は TDD** — 単体が緑になるまで完了としない。**実装前に保証を `quality/` へ**（テストは `spec:`/`quality:` タグ）
 - **Audit / Assure** — 仕様と実装の乖離、および仕様の保証 Coverage・品質実現を指摘する
-- **機械ゲート** — 不変条件のみ `python -m tools.check`（Approve は人間のまま）
+- **機械ゲート** — 不変条件のみ `python -m tools.check`（仕様・保証のテスト対応を含む。Approve は人間のまま）
 
 人間はコードレビューではなく、**仕様意図・整合**をレビューします。
 
@@ -115,7 +115,7 @@ flowchart LR
 
 ```text
 specs/     仕様（L1 / L2 横断 / L3 アプリ関心 / source＝機能 PRD）
-quality/   実装後に保証する挙動・品質（単体／内部結合が FW 保証。システムは任意）
+quality/   保証する挙動・品質（実装前に書く。単体／内部結合が FW 保証。システムは任意）
 adr/       任意の経緯（必須ではない）
 pbl/       PBI / Epic（hub。説明は pbl/README.md）
 product/   実装（L2/L3 紐づけ。内部構成は任意）
